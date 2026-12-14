@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D Website Playbook</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url("../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Instrument"; src: url("../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; }
+@page { size: A4; margin: 17mm 16mm 18mm; }
+:root { --cobalt: #1737a0; --ink: #10245c; --saffron: #f2b632; --sky: #e4eef6; --pine: #0f4c3a; --line: #c6d3e0; --grey: #4b5a75; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Instrument", "Segoe UI", sans-serif; font-size: 10.4pt; line-height: 1.47; color: var(--ink); }
+h1, h2, h3 { font-family: "Bricolage", "Segoe UI", sans-serif; line-height: 1.08; margin: 0; }
+h2 { font-size: 23pt; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 3mm; color: var(--cobalt); }
+h3 { font-size: 12.5pt; font-weight: 700; margin: 5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+a { color: var(--cobalt); }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; background: var(--sky); padding: 0 1mm; border-radius: 2px; }
+.page { break-before: page; }
+.lead { font-size: 11.5pt; max-width: 165mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3.5mm; font-size: 9.5pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th { text-align: left; font-weight: 700; border-bottom: 1.6pt solid var(--ink); padding: 1.2mm 2mm 1.2mm 0; vertical-align: bottom; }
+td { border-bottom: 0.6pt solid var(--line); padding: 1.3mm 2.5mm 1.3mm 0; vertical-align: top; }
+td:first-child { font-weight: 600; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; line-height: 1.38; white-space: pre-wrap; background: var(--sky); border-left: 3pt solid var(--cobalt); padding: 2.5mm 3mm; margin: 1.5mm 0 3.5mm; break-inside: avoid; }
+.note { border-left: 3pt solid var(--saffron); padding: 1mm 0 1mm 3mm; margin: 2.5mm 0; }
+
+.cover { background: var(--cobalt); color: #f6f1e3; margin: -17mm -16mm 6mm; padding: 16mm 16mm 9mm; }
+.cover h1 { font-size: 45pt; font-weight: 800; letter-spacing: -0.025em; line-height: 0.98; max-width: 150mm; }
+.cover p { font-size: 12.5pt; margin: 5mm 0 0; max-width: 140mm; }
+.cover small { display: block; margin-top: 4mm; font-size: 9.5pt; }
+
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+.phase { padding: 3mm; color: var(--ink); }
+.phase h3 { margin: 0 0 1.5mm; font-size: 15pt; font-weight: 800; }
+.phase ol { padding-left: 4.5mm; margin: 0; font-size: 9.6pt; }
+.b { background: var(--sky); } .d { background: #fbe7b3; } .a { background: #d9ebe3; }
+
+.stage { display: grid; grid-template-columns: 9mm 1fr; gap: 0 2mm; margin: 0 0 3.2mm; break-inside: avoid; }
+.num { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: 20pt; line-height: 1; color: var(--cobalt); }
+.stage h3 { margin: 0 0 1mm; }
+.stage pre { margin-bottom: 1.5mm; }
+.meta { font-size: 9.2pt; color: var(--grey); margin: 0 0 1mm; }
+.checks { list-style: none; padding: 0; columns: 2; column-gap: 7mm; }
+.checks li { padding-left: 5.2mm; position: relative; break-inside: avoid; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.8mm; width: 2.9mm; height: 2.9mm; border: 0.9pt solid var(--ink); border-radius: 1px; }
+.src { font-size: 8.6pt; line-height: 1.5; columns: 2; column-gap: 7mm; padding-left: 0; list-style: none; word-break: break-word; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>3D Website Playbook</h1>
+  <p>How newwebai plans, builds and publishes 3D business sites and 3D portfolios, from the first prompt to the live link.</p>
+  <small>Written for Karim, 6 November 2026. Your tools are ready in D:\claude code free\3d-web-studio</small>
+</header>
+
+<h2>The whole plan on one page</h2>
+<p class="lead">Two mistakes ruin many 3D sites: starting with an effect instead of a message, and never checking on a phone. This plan prevents both.</p>
+<div class="phases">
+  <section class="phase b"><h3>Before</h3><ol>
+    <li>Decide what the site must make people do.</li>
+    <li>Choose the type of 3D.</li>
+    <li>Collect references, words and assets.</li>
+    <li>Set the speed budget.</li>
+    <li>Fill in the master prompt.</li>
+  </ol></section>
+  <section class="phase d"><h3>During</h3><ol>
+    <li>Approve a design plan.</li>
+    <li>Build the page with no 3D.</li>
+    <li>Block out the 3D in simple shapes.</li>
+    <li>Add real assets and lighting.</li>
+    <li>Tie the motion to scroll.</li>
+    <li>Fix the phone.</li>
+    <li>Add one signature moment.</li>
+  </ol></section>
+  <section class="phase a"><h3>After</h3><ol>
+    <li>Run the automatic test.</li>
+    <li>Test on a real phone.</li>
+    <li>Check every claim.</li>
+    <li>Publish on Cloudflare Pages.</li>
+    <li>Connect the domain and Google.</li>
+    <li>Turn the site into a reel.</li>
+  </ol></section>
+</div>
+
+<h3>Claude or Lovable?</h3>
+<table>
+  <tr><th style="width:27%">Job</th><th style="width:17%">Use</th><th>Why</th></tr>
+  <tr><td>Paid 3D site or 3D portfolio</td><td>Claude Code</td><td>Full control of the 3D, your own code, and it can test and fix its own work.</td></tr>
+  <tr><td>Fast free demo for a lead</td><td>Lovable</td><td>No terminal and one-click publishing. Use your <code>demo-site</code> skill and keep the 3D simple.</td></tr>
+  <tr><td>A lead says yes to a demo with 3D</td><td>Claude Code</td><td>Start from a template here. Change <code>content.ts</code> and the scene.</td></tr>
+</table>
+<p class="meta">I found no direct test of the two on 3D sites, so this is a judgment from comparison articles and from building these templates.</p>
+
+<h3>Your first 10 minutes</h3>
+<pre>cd "D:\claude code free\3d-web-studio"
+npm run new -- my-first-site business
+npm run dev -- my-first-site</pre>
+<p>Your browser opens a working 3D site. Use <code>portfolio</code> instead of <code>business</code> for the gallery. Always run commands from this folder, and never open <code>index.html</code> directly, because it stays blank. To see the demos, double-click <code>open-demos.cmd</code>.</p>
+
+<section class="page">
+<h2>Before: choose the right 3D</h2>
+<p class="lead">"3D website" can mean four different things. Choose first, because each one has a different cost and needs different material.</p>
+<table>
+  <tr><th style="width:21%">Type</th><th style="width:27%">Best for</th><th style="width:27%">You need</th><th>Weak point</th></tr>
+  <tr><td>A. 3D from code<br><span class="meta">threejs-scene</span></td><td>Simple objects, galleries, abstract scenes. <b>Your default.</b></td><td>Nothing. This is how both templates work.</td><td>Hard to get a photo-real copy of a real product.</td></tr>
+  <tr><td>B. Real 3D model<br><span class="meta">threejs-asset-pipeline</span></td><td>A real product, room or building visitors can explore.</td><td>A GLB file: from Blender, a 3D scan, or a free library.</td><td>Files are heavy until compressed. Good models take skill.</td></tr>
+  <tr><td>C. Scroll film<br><span class="meta">scroll-film</span></td><td>Rich worlds, liquids, cinematic fly-throughs.</td><td>A pre-rendered video, usually paid AI video credits or Blender.</td><td>Fixed path, no free movement. Many images or video to load.</td></tr>
+  <tr><td>D. Spline scene<br><span class="meta">spline-interactive</span></td><td>Quick no-code scenes. Works well with Lovable.</td><td>A Spline account. The free plan's web exports show a watermark.</td><td>Less control and it can be heavy. A paid plan removes the mark.</td></tr>
+</table>
+<div class="note"><b>My advice for local businesses:</b> use A with their real photos and text in the scene. It is free, loads fast, and the 3D supports the message. Move to B or C only when the client's budget or product justifies it.</div>
+
+<h3>Fill in this brief for every site</h3>
+<table>
+  <tr><th style="width:30%">Question</th><th>Example answer</th></tr>
+  <tr><td>Who is the visitor?</td><td>People in Sousse looking for a café on their phone</td></tr>
+  <tr><td>The one action they should take</td><td>Reserve a table</td></tr>
+  <tr><td>The one thing to remember</td><td>The best terrace near the sea</td></tr>
+  <tr><td>The memorable 3D moment</td><td>The menu board turns as you scroll</td></tr>
+  <tr><td>Real facts you can prove</td><td>Hours, address, menu, real photos, real reviews with permission</td></tr>
+  <tr><td>Languages</td><td>French and Arabic. Decide early, because Arabic reads right to left and changes the layout.</td></tr>
+</table>
+
+<h3>Collect references the right way</h3>
+<ul>
+  <li>Save 3 to 5 sites, and write exactly what you like in each one: "the camera moves through rooms", not "nice design".</li>
+  <li>Take the idea and the feeling, never the layout, words, images or models. artpill.studio and revvideoproductions.com are style references only. Credit them when you show them, and never present them as your work.</li>
+  <li>Before building, say what will make this site different.</li>
+</ul>
+
+<h3>Find assets you may legally use</h3>
+<table>
+  <tr><th style="width:25%">Source</th><th>Use it for</th><th style="width:42%">Licence</th></tr>
+  <tr><td>Client's own photos</td><td>Frames, textures, galleries</td><td>Ask for written permission.</td></tr>
+  <tr><td>Poly Haven</td><td>Models, textures, lighting (HDRIs)</td><td>CC0: free for commercial use. Do not claim you made them.</td></tr>
+  <tr><td>Sketchfab, others</td><td>Specific models</td><td>Different for each model. Check before use.</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h2>Before: set the budget, write the prompt</h2>
+<p class="lead">Agree on limits before you build. "Make it faster" at the end is painful. "Stay within this budget" from the start is easy.</p>
+<table>
+  <tr><th style="width:38%">Measure</th><th style="width:27%">Target</th><th>Where the target comes from</th></tr>
+  <tr><td>Biggest content visible (LCP)</td><td>2.5 seconds or less</td><td>Google Core Web Vitals</td></tr>
+  <tr><td>Response to a tap (INP)</td><td>200 ms or less</td><td>Google Core Web Vitals</td></tr>
+  <tr><td>Layout jumping (CLS)</td><td>0.1 or less</td><td>Google Core Web Vitals</td></tr>
+  <tr><td>Time for one frame</td><td>Under 16.7 ms (60 fps)</td><td>Simple maths: 1000 ms ÷ 60</td></tr>
+  <tr><td>Draw calls per frame</td><td>Phone under 100, computer under 300</td><td>A common rule of thumb, not a hard limit</td></tr>
+  <tr><td>3D model on one page</td><td>3 MB or less, compressed</td><td>My starting target</td></tr>
+  <tr><td>Texture size</td><td>1024 px, 2048 px for the hero only</td><td>Common advice for web models</td></tr>
+  <tr><td>JavaScript at first load</td><td>500 KB or less, gzipped</td><td>My starting target. The templates use under 400 KB.</td></tr>
+</table>
+
+<h3>Master prompt: business site</h3>
+<pre>Build a 3D website in projects/[NAME]. It started from the business template. Read CLAUDE.md.
+
+BUSINESS: [name, what it sells, city]
+VISITOR: [who, on what device]
+ONE ACTION: [what they must do, and the exact link or contact]
+REMEMBER: [the one idea]
+REAL FACTS ONLY: [hours, address, products, proof]. Do not invent anything else. Mark anything missing as [TO CONFIRM].
+LANGUAGE: [languages, and whether Arabic must read right to left]
+3D IDEA: [one main object or scene], built with [code / this GLB file / these photos]
+REFERENCES (style ideas only, do not copy): [site: exactly what I like]
+BRAND: [colours, logo, tone]
+BUDGET: follow the targets in the playbook. It must feel smooth on a mid-range phone.
+
+Use the frontend-design skill first. Show me a design plan: palette, fonts, layout of each section, the one memorable moment, and how it differs from the references. Stop and wait for my OK before you write any code.</pre>
+
+<h3>Master prompt: 3D portfolio</h3>
+<pre>Build my 3D portfolio in projects/[NAME]. It started from the portfolio template. Read CLAUDE.md.
+
+WHO I AM: [name, what I do, city]
+WHO SHOULD HIRE ME: [client type]
+ONE ACTION: [contact link]
+REAL PROJECTS (image in public/work/, link, what I actually did):
+1. [...]
+2. [...]
+3. [...]
+Do not add projects, clients, numbers or testimonials I did not list. If I only have samples, label each one "Sample".
+3D IDEA: [gallery I walk through / a room / an object that changes per project]
+Every project must also be readable as plain text, for phones and for Google.
+REFERENCES (style ideas only, do not copy): [site: exactly what I like]
+
+Use the frontend-design skill first. Show me a design plan and how it differs from the references. Stop and wait for my OK before you write any code.</pre>
+</section>
+
+<section class="page">
+<h2>During: build in seven stages</h2>
+<p class="lead">Do not ask for the finished site in one prompt. Finish each stage, look at it, and save a checkpoint. Copy the prompt, and adapt it if you need to.</p>
+
+<div class="stage"><div class="num">1</div><div>
+  <h3>Design plan</h3>
+  <p class="meta">Skill: frontend-design. Done when you could describe the site to a friend without saying "3D".</p>
+  <p>Read the plan from the master prompt. Reject anything that looks like every other AI site. Then answer with your changes, or "OK, build stage 2".</p>
+</div></div>
+
+<div class="stage"><div class="num">2</div><div>
+  <h3>The page with no 3D</h3>
+  <p class="meta">Done when the page already makes sense and looks good with the scene turned off.</p>
+  <pre>Build all the sections with real text in src/content.ts and real HTML. Leave the 3D scene empty for now. It must read well on a phone. Show me a phone and a desktop screenshot.</pre>
+</div></div>
+
+<div class="stage"><div class="num">3</div><div>
+  <h3>Block out the 3D in simple shapes</h3>
+  <p class="meta">Skills: threejs-scene, r3f-best-practices. Done when sizes, positions and camera feel right.</p>
+  <pre>Use the threejs-scene skill. Block out the scene with simple shapes and no detail. Write one pose per section. Show me a screenshot of each section on a phone and a desktop. Do not add materials yet.</pre>
+</div></div>
+
+<div class="stage"><div class="num">4</div><div>
+  <h3>Real assets and light</h3>
+  <p class="meta">Skills: threejs-asset-pipeline, three-best-practices. Most of the realism comes from light, so spend time here.</p>
+  <pre>Replace the shapes with the real assets. If I gave you a GLB, compress it with npm run model and tell me the size before and after. Then tune the light and materials so it stops looking like plastic. Stay inside the budget.</pre>
+</div></div>
+
+<div class="stage"><div class="num">5</div><div>
+  <h3>Motion tied to scroll</h3>
+  <p class="meta">Skills: gsap-scrolltrigger, gsap-react. Done when you can scroll fast up and down with no jump.</p>
+  <pre>Connect the poses to scroll, one for each section. Text must never sit on top of the object. Scroll fast both ways and fix any jump. With reduced motion turned on, it must change between poses without moving.</pre>
+</div></div>
+
+<div class="stage"><div class="num">6</div><div>
+  <h3>The phone</h3>
+  <p class="meta">Skill: site-check. Visitors who arrive from Instagram are on their phones, so this stage is not optional.</p>
+  <pre>Run npm run check and open the contact sheet. Then screenshot every section at 390 px wide. Fix crops, tiny objects, text over the scene and buttons that are hard to tap. Tell me the frame time and draw calls.</pre>
+</div></div>
+
+<div class="stage"><div class="num">7</div><div>
+  <h3>One signature moment, then remove something</h3>
+  <p class="meta">Done when one moment makes people say "wait, go back". Glow and depth of field only if the phone can take it.</p>
+  <pre>Make one moment unforgettable and leave the rest calm. Then find one decoration that does not help the visitor reach [ONE ACTION] and remove it. Run npm run check again.</pre>
+</div></div>
+</section>
+
+<section class="page">
+<h2>During: work well with Claude</h2>
+<h3>How to ask for changes</h3>
+<table>
+  <tr><th style="width:50%">Weak prompt</th><th>Strong prompt</th></tr>
+  <tr><td style="font-weight:400">Make it better.</td><td>In the second section, the vase is too small on phones. Make it fill the top half. Change nothing else.</td></tr>
+  <tr><td style="font-weight:400">It's broken.</td><td>[screenshot] At 390 px, the title covers the bowl when I scroll to the third section. It should sit below it.</td></tr>
+  <tr><td style="font-weight:400">Make it like artpill.</td><td>I like how their camera seems to travel through the page. Use that idea with our own object, colours and layout.</td></tr>
+  <tr><td style="font-weight:400">Add more animations.</td><td>The end feels flat. Suggest 3 ideas for the last section, each with its phone cost. Wait for my choice.</td></tr>
+</table>
+
+<h3>Habits that save the most time</h3>
+<ul>
+  <li><b>Give one change per message.</b> When something breaks, you will know which change caused it.</li>
+  <li><b>Save a checkpoint after each stage.</b> Say "save a git checkpoint: stage 3 done". If later work goes badly, say "go back to the stage 3 checkpoint".</li>
+  <li><b>Ask Claude to look.</b> Say "show me a screenshot" instead of trusting "done". The automatic test finds errors, but only eyes find ugliness. While building these templates, the test passed with text sitting on top of the object.</li>
+  <li><b>Keep one conversation per project.</b> Start a new one for a new client, so old details do not leak in.</li>
+  <li><b>Ask for the phone first.</b> Fitting a desktop design onto a phone later costs more.</li>
+  <li><b>If it fails twice, ask why first.</b> Say "explain the cause before changing anything". Repeating "fix it" often makes it worse.</li>
+</ul>
+
+<h3>Your PC</h3>
+<ul>
+  <li><b>C: has under 1 GB free.</b> Everything here is on D:. Clear some space on C: soon, because a full system drive can cause strange failures.</li>
+  <li><b>You have 7.7 GB RAM.</b> Close other Chrome tabs, Remotion and Karim Studio while you run <code>npm run check</code> or <code>npm run record</code>.</li>
+  <li><b>All sites share one toolbox.</b> Never run <code>npm install</code> inside a project.</li>
+</ul>
+
+<h3>When something goes wrong</h3>
+<table>
+  <tr><th style="width:32%">Problem</th><th style="width:34%">Likely cause</th><th>Tell Claude</th></tr>
+  <tr><td>Blank scene</td><td>A shader or asset failed, or the camera faces the wrong way</td><td>Run npm run check, read the errors and fix the first one.</td></tr>
+  <tr><td>Slow on phones</td><td>Too many draw calls, big textures, heavy effects</td><td>Measure with ?stress=1. Instance repeated parts, shrink textures, remove effects on phones.</td></tr>
+  <tr><td>Slow first load</td><td>Model or images too heavy</td><td>List the biggest files, compress them, and load the 3D after the text.</td></tr>
+  <tr><td>Looks like plastic</td><td>Flat light, no reflections</td><td>Use a lower side light, a soft environment, and more surface variation.</td></tr>
+  <tr><td>Jumpy on scroll</td><td>State changing on scroll, or fighting scroll libraries</td><td>Use refs in useFrame with damping. Use one smooth-scroll system only.</td></tr>
+  <tr><td>Different on iPhone</td><td>Safari handles some features differently</td><td>Run the WebKit check, then test on a real iPhone.</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h2>After: test before anyone sees it</h2>
+<pre>npm run check -- my-site</pre>
+<p>This builds the site and opens it in Chromium and WebKit at computer, tablet and phone widths. Then open <code>projects/my-site/.check/sheet.jpg</code> and really look at every picture.</p>
+
+<h3>Final checklist</h3>
+<ul class="checks">
+  <li>Test passes with 0 problems</li>
+  <li>Tried on your real phone, on mobile data</li>
+  <li>Tried on a real iPhone if you can borrow one</li>
+  <li>PageSpeed Insights run on the live link</li>
+  <li>Scrolled fast up and down, no jump</li>
+  <li>Readable with 3D off and with reduced motion</li>
+  <li>Keyboard Tab reaches every link</li>
+  <li>The main button works, on every device</li>
+  <li>All sample text and "Sample" labels replaced</li>
+  <li>Every claim is true and provable</li>
+  <li>No promised deadline or result you can't keep</li>
+  <li>Client permission for photos and reviews</li>
+  <li>Page title and description written</li>
+  <li>Share image (Open Graph) added</li>
+  <li>Favicon added</li>
+  <li>Inspiration credited where you mention it</li>
+  <li>Client approved the final version</li>
+  <li>No music, and no AI images of real people</li>
+</ul>
+
+<h2 style="margin-top:6mm">After: publish for free</h2>
+<p><b>Use Cloudflare Pages.</b> It allows commercial sites, and static files have unlimited bandwidth, which suits 3D. Avoid Vercel's free plan for clients, because its terms limit it to non-commercial use.</p>
+<h3>First time only</h3>
+<ol>
+  <li>Create a free account at cloudflare.com. You do this yourself.</li>
+  <li>Run this and sign in when the browser opens:</li>
+</ol>
+<pre>npx wrangler login</pre>
+<h3>Every time you publish</h3>
+<pre>npm run deploy -- my-site</pre>
+<p>If it asks to create a project, accept it. Your site goes live at <code>my-site.pages.dev</code>. Use the same command for every update.</p>
+<p class="meta">Limits on the free plan: 20,000 files per site and 25 MiB per file. These templates use about 10 files and 1.4 MB. Dashboard drag and drop also works (Workers &amp; Pages, Create, Pages, Upload assets) with up to 1,000 files, but the command is faster. Cloudflare's docs now suggest Workers for new projects, but Pages still works for static sites. Check its current limits before relying on them.</p>
+<h3>Add a real domain</h3>
+<ol>
+  <li>Buy the domain. This is the only part that costs money.</li>
+  <li>In Cloudflare, open the Pages project, then Custom domains, and add it.</li>
+  <li>Follow the DNS steps it shows, then test the link on your phone.</li>
+</ol>
+</section>
+
+<section class="page">
+<h2>After: make the site work for you</h2>
+<h3>In the first week</h3>
+<ul>
+  <li><b>Search Console:</b> add the site and submit it, so Google can find it.</li>
+  <li><b>Google Business Profile:</b> add the link for a local business, plus Instagram bio and QR code.</li>
+  <li><b>PageSpeed Insights:</b> test the live link and fix the biggest problem on mobile.</li>
+  <li><b>Cloudflare Web Analytics:</b> turn on free visitor counts, so you can see what visitors really do.</li>
+</ul>
+
+<h3>Turn it into content</h3>
+<pre>npm run record -- my-site 15</pre>
+<p>This records a smooth vertical scroll video, even on a slow PC, because it renders one frame at a time. Use it as a reel with your normal post format: title <code>comment KEYWORD 👇</code>, caption and reply ✅. Add <code>--size 1920x1080</code> for a landscape version. There is no music in the recording. Get the client's OK before you show their site, and post only what you really built.</p>
+
+<h3>Handing over to a client</h3>
+<ul>
+  <li>Give them the live link, the domain login in their own name, and a list of what they can ask you to change.</li>
+  <li>Write down what maintenance includes, in the agreement, before you start.</li>
+  <li>Ask for a real review and permission to show it. Add it to your portfolio only after that.</li>
+</ul>
+
+<h3>Your first three projects</h3>
+<ol>
+  <li><b>Your own newwebai 3D portfolio.</b> Start from <code>demo-portfolio</code>. Replace the 5 sample projects with real work. It is also the proof your influencer offer needs.</li>
+  <li><b>One real demo for a warm lead.</b> Start from <code>demo-business</code>, using their real facts and photos.</li>
+  <li><b>A reel of how you built it.</b> Good for @klifi.karim, and your process is honest proof.</li>
+</ol>
+
+<h3>What is installed, and what it costs</h3>
+<table>
+  <tr><th style="width:36%">Tool</th><th style="width:40%">Job</th><th>Cost</th></tr>
+  <tr><td>Three.js, React Three Fiber, Drei, Vite</td><td>The 3D engine and site builder</td><td>Free</td></tr>
+  <tr><td>GSAP and Lenis</td><td>Scroll animation and smooth scrolling</td><td>Free, commercial use allowed</td></tr>
+  <tr><td>glTF-Transform, gltfjsx</td><td>Compress models and turn them into code</td><td>Free</td></tr>
+  <tr><td>Playwright (Chromium, WebKit)</td><td>The automatic test</td><td>Free</td></tr>
+  <tr><td>Cloudflare Pages</td><td>Hosting</td><td>Free. The domain is extra.</td></tr>
+  <tr><td>Claude Code, Lovable, Spline</td><td>Building tools</td><td>Paid or limited plans. Check current prices.</td></tr>
+</table>
+
+<div class="note"><b>What I tested and what I did not.</b> Both templates pass the automatic test in Chromium and WebKit, and run at 60 fps in Chromium on your Intel UHD graphics. They have not been tested on a real iPhone or Android phone. WebKit on Windows is not the same as Safari: it was slow here, which is not a reliable guide to a real iPhone. Slow devices get no automatic quality drop, because changing resolution mid-session hid the scene in WebKit. Publishing has not been run, because it needs your account.</div>
+</section>
+
+<section class="page">
+<h2>Sources</h2>
+<p>Web facts were checked on 6 November 2026. Prices and limits change, so check before you rely on them. I saw only the titles and short descriptions of the videos, so check their dates first.</p>
+<h3>Skills and tools</h3>
+<ul class="src">
+  <li><a href="https://github.com/anthropics/skills">anthropics/skills</a></li>
+  <li><a href="https://github.com/greensock/gsap-skills">greensock/gsap-skills</a></li>
+  <li><a href="https://github.com/Moh4696/open-3d-skills">Moh4696/open-3d-skills</a></li>
+  <li><a href="https://github.com/emalorenzo/three-agent-skills">emalorenzo/three-agent-skills</a></li>
+  <li><a href="https://github.com/CloudAI-X/threejs-skills">CloudAI-X/threejs-skills</a></li>
+  <li><a href="https://github.com/freshtechbro/claudedesignskills">freshtechbro/claudedesignskills</a></li>
+  <li><a href="https://github.com/oso95/scroll-world">oso95/scroll-world</a></li>
+  <li><a href="https://gltf-transform.dev/">glTF-Transform</a></li>
+</ul>
+<h3>Hosting, licences and speed</h3>
+<ul class="src">
+  <li><a href="https://developers.cloudflare.com/pages/platform/limits">Cloudflare Pages limits</a></li>
+  <li><a href="https://developers.cloudflare.com/pages/platform/direct-upload/">Cloudflare direct upload</a></li>
+  <li><a href="https://hosting-ranked.pages.dev/cloudflare-pages-vs-vercel-vs-netlify">Cloudflare vs Vercel vs Netlify</a></li>
+  <li><a href="https://vercel.com/terms">Vercel terms</a></li>
+  <li><a href="https://vercel.com/docs/limits/fair-use-guidelines">Vercel fair use</a></li>
+  <li><a href="https://gsap.com/community/standard-license/">GSAP standard licence</a></li>
+  <li><a href="https://webflow.com/blog/gsap-becomes-free">GSAP becomes free</a></li>
+  <li><a href="https://spline.design/pricing">Spline pricing</a></li>
+  <li><a href="https://polyhaven.com/license">Poly Haven licence</a></li>
+  <li><a href="https://web.dev/articles/vitals">Core Web Vitals</a></li>
+  <li><a href="https://pagespeed.web.dev/">PageSpeed Insights</a></li>
+  <li><a href="https://app.cinevva.com/guides/optimize-glb-for-web">Optimize GLB for web</a></li>
+</ul>
+<h3>Claude or Lovable</h3>
+<ul class="src">
+  <li><a href="https://websitesetup.org/claude-code-vs-lovable/">Claude Code vs Lovable</a></li>
+  <li><a href="https://lovable.dev/integrations/threejs">Lovable and Three.js</a></li>
+</ul>
+<h3>Videos to watch</h3>
+<ul class="src">
+  <li><a href="https://www.youtube.com/watch?v=1dvdXWmQXM8">Cinematic 3D website with Claude + Three.js</a></li>
+  <li><a href="https://www.youtube.com/watch?v=zpUWXJNgvnM">Interactive 3D room (portfolio idea)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=3rtXNb5886U">3D scroll website with GSAP + Three.js</a></li>
+  <li><a href="https://www.youtube.com/watch?v=SclYmeF-VBk">3D portfolio with Lovable + Spline</a></li>
+</ul>
+</section>
+
+</body>
+</html>

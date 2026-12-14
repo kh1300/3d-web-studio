@@ -1,0 +1,52 @@
+{
+  "name": "3d-web-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "newwebai 3D website and portfolio studio: shared tools, templates and client projects.",
+  "scripts": {
+    "new": "node scripts/site.mjs new",
+    "dev": "node scripts/site.mjs dev",
+    "build": "node scripts/site.mjs build",
+    "preview": "node scripts/site.mjs preview",
+    "check": "node scripts/site.mjs check",
+    "record": "node scripts/site.mjs record",
+    "model": "node scripts/site.mjs model",
+    "deploy": "node scripts/site.mjs deploy",
+    "netlify": "node scripts/site.mjs netlify",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "frames": "node scripts/site.mjs frames"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/noto-kufi-arabic": "^5.3.0",
+    "@fontsource/figtree": "^5.3.0",
+    "@fontsource/jost": "^5.3.0",
+    "@fontsource/noto-kufi-arabic": "^5.3.0",
+    "@fontsource/schibsted-grotesk": "^5.3.0",
+    "@fontsource/syne": "^5.3.0",
+    "@gsap/react": "^2.1.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.27",
+    "postprocessing": "^6.39.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "ffmpeg-static": "^5.3.0",
+    "gltfjsx": "^6.5.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "wrangler": "^4.152.0"
+  }
+}

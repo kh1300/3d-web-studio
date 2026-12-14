@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Real 3D Sites Guide</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url("../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Instrument"; src: url("../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; }
+@page { size: A4; margin: 17mm 16mm 18mm; }
+:root { --cobalt: #7a2e1d; --ink: #23160f; --saffron: #f2b632; --sky: #f4ece2; --pine: #0f4c3a; --line: #ddd0c2; --grey: #6b5a4d; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Instrument", "Segoe UI", sans-serif; font-size: 10.4pt; line-height: 1.47; color: var(--ink); }
+h1, h2, h3 { font-family: "Bricolage", "Segoe UI", sans-serif; line-height: 1.08; margin: 0; }
+h2 { font-size: 23pt; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 3mm; color: var(--cobalt); }
+h3 { font-size: 12.5pt; font-weight: 700; margin: 5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+a { color: var(--cobalt); }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; background: var(--sky); padding: 0 1mm; border-radius: 2px; }
+.page { break-before: page; }
+.lead { font-size: 11.5pt; max-width: 165mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3.5mm; font-size: 9.5pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th { text-align: left; font-weight: 700; border-bottom: 1.6pt solid var(--ink); padding: 1.2mm 2mm 1.2mm 0; vertical-align: bottom; }
+td { border-bottom: 0.6pt solid var(--line); padding: 1.3mm 2.5mm 1.3mm 0; vertical-align: top; }
+td:first-child { font-weight: 600; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; line-height: 1.38; white-space: pre-wrap; background: var(--sky); border-left: 3pt solid var(--cobalt); padding: 2.5mm 3mm; margin: 1.5mm 0 3.5mm; break-inside: avoid; }
+.note { border-left: 3pt solid var(--saffron); padding: 1mm 0 1mm 3mm; margin: 2.5mm 0; }
+
+.cover { background: var(--cobalt); color: #f6f1e3; margin: -17mm -16mm 6mm; padding: 16mm 16mm 9mm; }
+.cover h1 { font-size: 45pt; font-weight: 800; letter-spacing: -0.025em; line-height: 0.98; max-width: 150mm; }
+.cover p { font-size: 12.5pt; margin: 5mm 0 0; max-width: 140mm; }
+.cover small { display: block; margin-top: 4mm; font-size: 9.5pt; }
+
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+.phase { padding: 3mm; color: var(--ink); }
+.phase h3 { margin: 0 0 1.5mm; font-size: 15pt; font-weight: 800; }
+.phase ol { padding-left: 4.5mm; margin: 0; font-size: 9.6pt; }
+.b { background: var(--sky); } .d { background: #fbe7b3; } .a { background: #d9ebe3; }
+
+.stage { display: grid; grid-template-columns: 9mm 1fr; gap: 0 2mm; margin: 0 0 3.2mm; break-inside: avoid; }
+.num { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: 20pt; line-height: 1; color: var(--cobalt); }
+.stage h3 { margin: 0 0 1mm; }
+.stage pre { margin-bottom: 1.5mm; }
+.meta { font-size: 9.2pt; color: var(--grey); margin: 0 0 1mm; }
+.checks { list-style: none; padding: 0; columns: 2; column-gap: 7mm; }
+.checks li { padding-left: 5.2mm; position: relative; break-inside: avoid; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.8mm; width: 2.9mm; height: 2.9mm; border: 0.9pt solid var(--ink); border-radius: 1px; }
+.src { font-size: 8.6pt; line-height: 1.5; columns: 2; column-gap: 7mm; padding-left: 0; list-style: none; word-break: break-word; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 3mm; }
+.shots figure { margin: 0; break-inside: avoid; }
+.shots img { width: 100%; height: 34mm; object-fit: cover; display: block; border: 0.6pt solid var(--line); }
+.shots figcaption { font-size: 8.4pt; color: var(--grey); margin-top: 1mm; line-height: 1.3; }
+.big { font-family: "Bricolage", sans-serif; font-size: 14pt; font-weight: 700; line-height: 1.25; margin: 2mm 0 4mm; max-width: 172mm; }
+.tag { display: inline-block; font-size: 8.4pt; font-weight: 700; padding: 0.2mm 1.6mm; border-radius: 2mm; }
+.no { background: #f6d4cc; } .yes { background: #d9ebe3; }
+pre.prompt { border-left-color: var(--saffron); background: #fbf5e6; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Real 3D Sites Guide</h1>
+  <p>Why the first builds looked like cartoon 3D, how the sites you admire really get their realism, and the exact steps and prompts to build that look for any business.</p>
+  <small>Written for Karim (newwebai), 11 November 2026. Works with the toolkit in D:\claude code free\3d-web-studio and the skill /build-3d-site.</small>
+</header>
+
+<h2>The answer in one page</h2>
+<p class="big">Your sites were built with 3D made only from code: shapes drawn by math (lathes, tubes, canvas textures). For real things like a cup, a microphone or a room, that always looks like a game render or a toy. The sites you sent almost never do that. Their realism comes from real pixels: filmed or AI-generated video, pre-rendered frame sequences and photos. When they do use live 3D, the model was made by a 3D artist.</p>
+
+<div class="shots">
+  <figure><img src="img/belloumi.jpg"><figcaption><b>Belloumi</b>: microphone made from code (lathe, tube, canvas grille). Clean, but it reads as CG.</figcaption></figure>
+  <figure><img src="img/pessoa-latte.webp"><figcaption><b>Pessoa v2</b>: pitcher, cup and latte all from code. Good light, but the shapes are too perfect, so it looks rendered.</figcaption></figure>
+  <figure><img src="img/pessoa-visit.webp"><figcaption><b>Pessoa v2</b>: cup and beans from code. Smooth plastic look: no paper texture, no printed ink, no wear.</figcaption></figure>
+</div>
+
+<h3>What each reference site actually loads (measured in the browser, 11 Nov 2026)</h3>
+<table>
+<tr><th>Site</th><th>Live 3D engine?</th><th>Where the "real 3D" comes from</th></tr>
+<tr><td>hydroflowdrink.com</td><td>Yes (Next.js + React Three Fiber)</td><td>A <b>220-frame pre-rendered WebP sequence</b> (CanTest_0001 to 0220) drawn on a canvas as you scroll, plus <b>one modelled can (.glb)</b> lit by a studio HDRI, plus a water video</td></tr>
+<tr><td>artpill.studio</td><td>Yes (Next.js + R3F)</td><td><b>5 artist-made models</b> (pill, arm, ribbon), Draco-compressed. Stylised on purpose: nobody expects a pill to look "real"</td></tr>
+<tr><td>revvideoproductions.com</td><td>No</td><td><b>30 MP4 videos</b>. Everything that feels 3D is filmed footage</td></tr>
+<tr><td>essentiasafari.com</td><td>No</td><td><b>Real safari video</b>, 23 real photos, a paper texture and scroll reveals</td></tr>
+<tr><td>webild.io coffee-shop</td><td>No</td><td>A <b>4.75 s looping hero video</b> and 2 photos with an AI-made look, CSS motion</td></tr>
+<tr><td>webild.io luxury-real-estate</td><td>No</td><td>An <b>8.3 s photoreal 1080p hero video</b> of a villa that plays once</td></tr>
+</table>
+
+<div class="shots">
+  <figure><img src="img/ref-hydroflow.jpg"><figcaption>Hydroflow: frame sequence and a real can model</figcaption></figure>
+  <figure><img src="img/ref-realestate.jpg"><figcaption>Webild real estate: one photoreal video</figcaption></figure>
+  <figure><img src="img/ref-essentia.jpg"><figcaption>Essentia: real footage and giant type</figcaption></figure>
+</div>
+
+<p><b>@rainerwebs</b> (1,420 followers) is the CEO and founder of @dialedweb and links to <b>webild.io</b>, so the two Webild templates are his product. His reels say "Webild + Claude is still the combo I'd pick" for a premium result. The exact tools and prompt are behind "comment build". What his templates load shows the method: AI-made photoreal images and video, a strong template, and Claude for the edits. Mutual followers such as idanbuild and lorenzobuilds post the same kind of content.</p>
+
+<p class="note"><b>The rule from now on:</b> realism comes from pixels (video, frames, photos) or from real models. Code-built 3D is only for abstract things such as logos, pills, shapes or glass forms, where nobody compares it with a real object.</p>
+
+<section class="page">
+<h2>The four ways to get a real look</h2>
+<p class="lead">Ordered from the most realistic and cheapest to make to the most technical. Most client sites use R1 or R2. R3 is for one hero product. R4 combines them.</p>
+
+<table>
+<tr><th>Way</th><th>How it works</th><th>Cost and time</th><th>Best for</th></tr>
+<tr><td>R1 Real footage</td><td>The business's own video and photos, scrubbed by scroll, with parallax and masks. Their Instagram reels are often enough</td><td>Free. About 1 day. Needs their permission before publishing</td><td>Cafés, restaurants, gyms, salons, real estate with drone video, travel</td></tr>
+<tr><td>R2 AI scroll film</td><td>Make 2 to 6 photoreal keyframes with an AI image model, then a short AI video between each pair (start frame and end frame). Cut it into WebP frames and draw the frame that matches the scroll. This is the Apple, Hydroflow and Webild look</td><td>AI credits (Higgsfield is connected). The scroll-cinematic skill says about 54 credits per 1080p Seedance clip. 1 to 2 days</td><td>Any business without good footage: a pour, food, a fly-through of a room, a turntable</td></tr>
+<tr><td>R3 Real 3D model</td><td>A scanned or artist-made .glb with real textures (Poly Haven CC0, Sketchfab CC-BY, Higgsfield <code>generate_3d</code>, or Blender), lit by an HDRI with film tone mapping, a contact shadow and slight depth of field</td><td>Free to cheap. Needs care to avoid the plastic look</td><td>One product the visitor can turn: a can, bottle, watch, shoe or device</td></tr>
+<tr><td>R4 Hybrid</td><td>An R1 or R2 video in the background, with a small R3 object or an abstract code object in front reacting to the mouse</td><td>Both costs together</td><td>Premium hero sections and brand launches</td></tr>
+<tr><td>A From code</td><td>Shapes from math. This is what the first builds used</td><td>Free</td><td><b>Only</b> abstract brand objects: logo, pill, ribbon, glass blob, particles</td></tr>
+</table>
+
+<h3>Choose by business</h3>
+<table>
+<tr><th>Business</th><th>Hero</th><th>Signature moment</th></tr>
+<tr><td>Coffee shop</td><td>R2: their cup on their counter, slow push-in</td><td>Scroll pours the latte (filmed by them or AI), frame by frame</td></tr>
+<tr><td>Restaurant</td><td>R1 or R2: the signature dish turning, with steam</td><td>Ingredients assemble into the dish as you scroll</td></tr>
+<tr><td>Real estate</td><td>R2 or a drone clip: the exterior at golden hour</td><td>Fly through the door into the living room</td></tr>
+<tr><td>Journalist or speaker (Belloumi)</td><td>R1: real studio footage, or R2 of an empty studio set (never an AI face)</td><td>Camera pushes into a real microphone and the ON AIR light switches on</td></tr>
+<tr><td>Product brand</td><td>R3 model or R2 turntable</td><td>The product separates into its parts, then reassembles</td></tr>
+<tr><td>Agency or studio</td><td>A from code, stylised like artpill</td><td>The object reacts to the cursor and changes per section</td></tr>
+<tr><td>Travel or safari</td><td>R1 footage</td><td>Giant type with the video playing inside the letters</td></tr>
+<tr><td>Gym</td><td>R1 footage</td><td>Slow-motion movement scrubbed by scroll</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h2>R2 step by step: the AI scroll film</h2>
+<p class="lead">This is the main technique behind Hydroflow, Apple product pages and the Webild templates. The visitor drives the camera, so it feels 3D, and every frame is a real-looking image.</p>
+
+<div class="stage"><div class="num">1</div><div><h3>Write the story as beats</h3><p>One beat is one clip of 5 to 8 seconds. Three to five beats fill a landing page. For each beat, write what the camera sees first, where it goes, and what text appears. For a café: the storefront at dusk, through the door, to the bar, then down into the cup.</p></div></div>
+
+<div class="stage"><div class="num">2</div><div><h3>Make all the keyframes first, in one style</h3><p>Start from the business's real photo whenever possible, so the AI keeps their cup, logo and interior. Generate every keyframe with the same model, the same lighting words and the same lens words. Put them side by side before making any video: if the style drifts in the stills, it drifts in the film. Beat 2 starts on the exact last frame of beat 1.</p></div></div>
+
+<div class="stage"><div class="num">3</div><div><h3>Generate the clips with a start and an end frame</h3><p>Higgsfield <code>generate_video</code> (Seedance, Kling or Veo, whichever supports an end frame in that tool). Ask for continuous camera motion with no cuts: a cut looks broken when scrolled backwards. Calibrate with one still and one clip before generating the whole film. <b>Credits always need your OK first.</b></p></div></div>
+
+<div class="stage"><div class="num">4</div><div><h3>Turn the clips into a scroll film</h3>
+<pre>npm run frames -- pessoa-v3 hero clip1.mp4 clip2.mp4 --fps 18</pre>
+<p>This writes <code>public/film/hero/</code>: <code>lg/</code> 1440 px WebP frames for desktop, <code>sm/</code> 828 px frames for phones, <code>film.mp4</code> encoded for instant seeking, and <code>manifest.json</code>. Tested on one of Pessoa's real reels: 131 frames, 11.1 MB desktop, 5.4 MB phone. It warns above 12 MB.</p></div></div>
+
+<div class="stage"><div class="num">5</div><div><h3>Build the section</h3><p>Give the section about one screen height of scroll per second of film (5 s = 500vh), with a sticky canvas inside. Scroll progress picks the frame. Show frame 1 immediately as a poster and load nearby frames first. Text stays real HTML on top, never inside the frames. Skills: <code>scroll-film</code>, <code>scroll-scrubbed-visual-sequence</code>, <code>scroll-world-storytelling</code>, plus <code>gsap-scrolltrigger</code> and Lenis.</p></div></div>
+
+<div class="stage"><div class="num">6</div><div><h3>Phones and reduced motion</h3><p>Phones load <code>sm/</code>. If the subject gets cropped in portrait, generate a 9:16 version of the important clip. With reduced motion, show one still frame and normal scrolling.</p></div></div>
+
+<div class="stage"><div class="num">7</div><div><h3>Test</h3><p><code>npm run check</code>, then look at the contact sheet, scroll fast both ways, and check that nothing jumps where two clips meet. <code>npm run record</code> makes the Instagram reel of the site.</p></div></div>
+
+<h3>Budgets</h3>
+<table>
+<tr><th>Item</th><th>Limit</th></tr>
+<tr><td>Frames per film</td><td>120 to 220 (Hydroflow uses 220)</td></tr>
+<tr><td>Desktop frames</td><td>12 MB or less, 1440 px WebP</td></tr>
+<tr><td>Phone frames</td><td>6 MB or less, 828 px WebP</td></tr>
+<tr><td>First paint</td><td>The poster frame and the text in under 2 s on 4G</td></tr>
+<tr><td>Live 3D model (R3)</td><td>3 MB or less after <code>npm run model</code></td></tr>
+</table>
+</section>
+
+<section class="page">
+<h2>R3: when live 3D must look real</h2>
+<p class="lead">Use it when the visitor should turn the object. Seven things separate "real" from "cartoon":</p>
+<ol>
+<li><b>A real model.</b> Scanned or artist-made, with a bevel on every edge. Perfectly sharp edges are the first thing that looks fake. Skill: <code>3d-high-poly-models</code>.</li>
+<li><b>Real textures.</b> Colour, roughness and normal maps from photos, with variation: fingerprints, paper fibre, printed ink, small dents. One flat colour looks like plastic. Skill: <code>3d-high-resolution-textures</code>.</li>
+<li><b>Real light.</b> An HDRI of a real place (Poly Haven studio or café HDRIs), plus one key light for the shadow. Metal needs a studio with bright window cards to reflect. Skill: <code>3d-metal-material</code>.</li>
+<li><b>Film-like colour.</b> AgX or ACES tone mapping, sRGB output, never pure white or pure black.</li>
+<li><b>Grounding.</b> A soft contact shadow and some ambient occlusion where the object touches the table.</li>
+<li><b>A camera lens.</b> Long lens (field of view 20 to 35), slight depth of field, a little grain. Wide angles look like video games.</li>
+<li><b>Calm motion.</b> Slow, weighted easing. Bouncy springs look cartoonish.</li>
+</ol>
+<p class="note">Fastest realistic R3 route: a CC0 model from Poly Haven with its own textures, the matching HDRI, <code>npm run model</code>, then the checklist above. If no model exists, ask before using Higgsfield <code>generate_3d</code> (credits) or Blender (not installed, heavy for 8 GB of RAM).</p>
+
+<h2 style="margin-top:7mm">Your toolkit after this update</h2>
+<table>
+<tr><th>Need</th><th>Skill or command</th><th>Status</th></tr>
+<tr><td>Whole workflow</td><td><code>/build-3d-site</code></td><td><span class="tag yes">updated</span> now picks R1, R2 or R3 by subject and keeps code-built 3D for abstract objects</td></tr>
+<tr><td>Clips to scroll frames</td><td><code>npm run frames</code></td><td><span class="tag yes">new</span> uses ffmpeg from <code>node_modules/ffmpeg-static</code></td></tr>
+<tr><td>Scroll film engine</td><td><code>scroll-film</code>, <code>scroll-scrubbed-visual-sequence</code></td><td><span class="tag yes">new</span> the second one, from MengTo/Skills (MIT)</td></tr>
+<tr><td>Story-led scroll page</td><td><code>scroll-world-storytelling</code>, <code>cinematic-scroll-storytelling</code></td><td><span class="tag yes">new</span> MengTo/Skills (MIT)</td></tr>
+<tr><td>Real models and materials</td><td><code>3d-high-poly-models</code>, <code>3d-high-resolution-textures</code>, <code>3d-metal-material</code>, <code>threejs-asset-pipeline</code></td><td><span class="tag yes">new</span> plus the existing pipeline skill</td></tr>
+<tr><td>AI images, video, 3D models</td><td>Higgsfield MCP (connected)</td><td>Credits need your OK each time</td></tr>
+<tr><td>Testing and reels</td><td><code>npm run check</code>, <code>npm run record</code></td><td>unchanged</td></tr>
+<tr><td>Reference only</td><td><code>vendor/zubair-trabzada_scroll-cinematic-claude</code>, <code>vendor/oso95_scroll-world</code></td><td><span class="tag no">not installed</span> scroll-cinematic has no licence and scroll-world needs a separate paid CLI. Read them for ideas only</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h2>Prompts to use</h2>
+<p class="lead">Replace the words in [brackets]. Prompts 1 and 6 go to Claude. Prompts 2 to 4 are what Claude sends to the image and video models; you can also paste them into Higgsfield yourself.</p>
+
+<h3>1. Start a real-look site (to Claude)</h3>
+<pre class="prompt">/build-3d-site
+Business: [name], [what they sell], [city]. Link: [instagram or maps link]
+3D idea: [e.g. scroll pours a latte into their blue cup]
+Look: REAL, like hydroflowdrink.com and the webild.io templates, not cartoon.
+Use their own photos and reels first. Plan an R2 scroll film of [3] beats
+from their real photos, show me the keyframe plan and the credit cost,
+and build everything else while you wait for my OK.</pre>
+
+<h3>2. Keyframe image (photoreal still)</h3>
+<pre class="prompt">Photorealistic commercial photograph of [their sky-blue paper takeaway cup
+with the white rabbit logo] on [a light oak table] in [a small modern cafe,
+brick wall and white plaster behind]. Soft window light from the left,
+gentle shadow, shallow depth of field, 85mm lens, f/2.8, natural colours,
+subtle film grain, real paper texture and printed ink on the cup.
+No text, no people, no hands. 16:9. Same lighting and lens for every frame.</pre>
+<p class="meta">For the end frame, keep the whole prompt and change only the camera: "same scene, camera now [directly above the cup, looking down into the coffee]".</p>
+
+<h3>3. Clip between two keyframes (start and end frame)</h3>
+<pre class="prompt">One continuous, smooth camera move from the start frame to the end frame.
+[Slow dolly forward and tilt down over the cup]. Steady speed, no cuts,
+no zoom jumps, no new objects appearing, lighting stays exactly the same.
+Realistic physics. Photoreal commercial footage, 6 seconds.</pre>
+
+<h3>4. Motion patterns</h3>
+<table>
+<tr><th>Move</th><th>Words for the clip prompt</th></tr>
+<tr><td>Turntable</td><td>"the [product] makes one smooth full 360-degree turn on the spot, camera fixed, stays centred"</td></tr>
+<tr><td>Push-in</td><td>"slow dolly forward toward [the cup], slight tilt down, ends close on [the latte art]"</td></tr>
+<tr><td>Fly-through</td><td>"slow continuous forward flight through [the open door] into [the living room], deep parallax"</td></tr>
+<tr><td>Pour</td><td>"steamed milk pours from a steel pitcher into the espresso and forms a rosetta, camera locked overhead"</td></tr>
+<tr><td>Reveal</td><td>"the [parts] separate and float outward in slow motion, then hold"</td></tr>
+<tr><td>Orbit</td><td>"camera orbits 90 degrees around [the villa] at golden hour, smooth and level"</td></tr>
+</table>
+
+<h3>5. Lovable quick demo (when you only need a fast sales preview)</h3>
+<pre class="prompt">Build a one-page site for [business] in [city]. Hero: a full-screen
+scroll-scrubbed canvas that plays frames /film/hero/lg/0001.webp to
+[0180].webp as the user scrolls a 500vh sticky section (use /sm/ on
+phones). Real HTML text over it, fading in at 10%, 45% and 80% progress.
+Lenis smooth scroll, GSAP ScrollTrigger. Sections: [menu photos],
+[hours, address, Get directions]. Fonts: [display] + [body].
+Colours from their logo: [hex]. No stock photos, no invented reviews.</pre>
+
+<h3>6. Fix prompts (to Claude)</h3>
+<pre class="prompt">"This looks cartoon": replace the code-built [object] with real pixels.
+Use their photo as the poster and plan an R2 scroll film, or a real .glb
+with an HDRI, AgX, a contact shadow and bevels. Show me before and after.
+
+"The film jumps between clips": check the seams and regenerate the bad
+clip from the exact last frame of the previous clip.
+
+"It stutters on my phone": use the sm/ frames and fewer frames (fps 12
+to 15), load nearby frames first, and test with npm run check.</pre>
+
+<h3>Rules that do not change</h3>
+<ul>
+<li>Other people's sites are style references only, never copied or shown as newwebai's work.</li>
+<li>The business's own photos and clips need their permission before publishing. AI credits, paid assets and publishing need your OK.</li>
+<li>No AI images of real people, no music, no invented reviews or numbers.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>Sources</h2>
+<ul class="src">
+<li>Measured in the browser on 11 Nov 2026: hydroflowdrink.com, artpill.studio, revvideoproductions.com, essentiasafari.com, webild.io/templates/coffee-shop and webild.io/templates/luxury-real-estate (served from webild-mcp-components.vercel.app)</li>
+<li>instagram.com/rainerwebs: profile and reel captions, read-only</li>
+<li>github.com/MengTo/Skills (MIT), commit d6324a0</li>
+<li>github.com/zubair-trabzada/scroll-cinematic-claude, commit 5f3cc0e (no licence, reference only)</li>
+<li>github.com/oso95/scroll-world (MIT), commit 71cc36d (reference only)</li>
+<li>learnwithhasan.com/guide/ai-video-scroll-animation-page</li>
+<li>mejba.me/blog/3d-scroll-animations-ai-claude-code</li>
+<li>chaseai.io/blog/claude-code-nano-banana-2-3d-scroll-websites</li>
+<li>sciencebased.ai/ai-examples/claude-code-scroll-animations</li>
+<li>scrolltide.co/academy/perfect-loop-ai-video-scroll-frames</li>
+<li>kolbo.ai/blog/first-last-frame-ai-video</li>
+<li>setproduct.com/blog/how-to-3d-animate-scroll</li>
+<li>help.webflow.com: Animate a 3D render on scroll with Webflow and After Effects</li>
+<li>The earlier 3D-Website-Playbook.pdf in the same folder</li>
+</ul>
+</section>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.check/
+.tools/
+.wrangler/
+*.mp4
+.review/
+
+# Local Netlify folder
+.netlify
